@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Scanner de Mouse 🖱️</title>
+    <style>
+        /* O segredo está aqui: isso esconde o mouse em tudo! */
+        html, body {
+            cursor: none !important;
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #aviso {
+            border: 2px dashed #0f0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        #imagem-susto {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="aviso">
+        <h1>⚠️ ERRO DE HARDWARE</h1>
+        <p>Seu cursor foi detectado como "Invasor".</p>
+        <p>Aguarde enquanto removemos o acesso ao mouse...</p>
+        <h2 id="timer">5...</h2>
+    </div>
+
+    <img id="imagem-susto" src="https://i.pinimg.com/736x/78/5e/6f/785e6fe1470966786e0ecff568833a2b.jpg">
+    
+    <audio id="audio-susto">
+        <source src="https://actions.google.com/sounds/v1/horror/male_grunting_scream.ogg" type="audio/ogg">
+    </audio>
+
+    <script>
+        let tempo = 5;
+        const display = document.getElementById('timer');
+
+        // Contagem regressiva para o susto
+        const contagem = setInterval(() => {
+            tempo--;
+            display.innerText = tempo + "...";
+            
+            if (tempo <= 0) {
+                clearInterval(contagem);
+                darSusto();
+            }
+        }, 1000);
+
+        function darSusto() {
+            document.getElementById('audio-susto').play();
+            document.getElementById('imagem-susto').style.display = "block";
+            // Devolve o cursor no susto só pra pessoa conseguir fechar a aba depois do pulo kkk
+            document.body.style.cursor = "default";
+        }
+    </script>
+</body>
+</html>
